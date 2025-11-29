@@ -1,0 +1,12 @@
+<div class="overlay" *ngIf="visible" (click)="close.emit()"></div>
+
+<div class="modal" *ngIf="visible">
+  <header>
+    <slot name="header"></slot>
+    <button class="close-btn" (click)="close.emit()">×</button>
+  </header>
+
+  <div class="body">
+    <ng-content></ng-content>
+  </div>
+</div>

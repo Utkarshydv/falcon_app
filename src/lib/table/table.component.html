@@ -1,0 +1,26 @@
+<div class="table-header">
+  <input
+    type="text"
+    placeholder="Search..."
+    [(ngModel)]="searchTerm"
+  >
+</div>
+
+<table class="tbl">
+  <thead>
+    <tr>
+      <th *ngFor="let col of columns" (click)="sort(col)">
+        {{ col | titlecase }}
+        <span *ngIf="sortColumn === col">
+          {{ sortAsc ? '▲' : '▼' }}
+        </span>
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let row of filteredRows">
+      <td *ngFor="let col of columns">{{ row[col] }}</td>
+    </tr>
+  </tbody>
+</table>

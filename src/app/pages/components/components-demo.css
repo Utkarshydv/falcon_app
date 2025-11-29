@@ -1,0 +1,17 @@
+:host {
+  display: block;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+h2 {
+  color: #fff;
+}
+
+ui-card p {
+  opacity: 0.85;
+}

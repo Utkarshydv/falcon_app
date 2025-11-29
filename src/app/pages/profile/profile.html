@@ -1,0 +1,46 @@
+<!-- src/app/pages/profile/profile.html -->
+<div class="page page-profile">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Profile</div>
+        <div class="card-meta">(reactive form)</div>
+      </div> <br>
+      <div class="card-meta">Tip: Select a user from Users to populate this form</div>
+    </div>
+<br>
+    <form [formGroup]="userForm" (ngSubmit)="save()">
+      <div class="form-grid">
+        <div class="form-row">
+          <label class="form-label">Name</label>
+          <input class="input" formControlName="name" />
+          <div *ngIf="userForm.controls['name'].invalid && userForm.controls['name'].touched" style="color:#ffb4b4">Name is required.</div>
+        </div>
+<br>
+        <div class="form-row">
+          <label class="form-label">Email</label>
+          <input class="input" formControlName="email" />
+          <div *ngIf="userForm.controls['email'].invalid && userForm.controls['email'].touched" style="color:#ffb4b4">Enter a valid email address.</div>
+        </div>
+<br>
+        <div class="form-row">
+          <label class="form-label">City</label>
+          <input class="input" formControlName="city" />
+          <div *ngIf="userForm.controls['city'].invalid && userForm.controls['city'].touched" style="color:#ffb4b4">City is required.</div>
+        </div>
+<br>
+        <div class="form-row">
+          <label class="form-label">Phone</label>
+          <input class="input" formControlName="phone" />
+          <div *ngIf="userForm.controls['phone'].invalid && userForm.controls['phone'].touched" style="color:#ffb4b4">Enter a valid 10-digit Indian mobile number.</div>
+        </div>
+      </div>
+      <br>
+
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <button class="btn" type="submit">Save</button>
+        <button class="btn ghost" type="button" (click)="userForm.reset()">Clear</button>
+      </div>
+    </form>
+  </div>
+</div>

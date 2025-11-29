@@ -1,0 +1,4 @@
+/* src/app/pages/users/users.css */
+@media (max-width: 700px) {
+  table { font-size: 13px; }
+}

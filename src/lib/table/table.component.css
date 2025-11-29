@@ -1,0 +1,27 @@
+.table-header {
+  margin-bottom: 12px;
+}
+
+input {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.06);
+  color: white;
+}
+
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+th {
+  cursor: pointer;
+  user-select: none;
+  color: #a8b4ff;
+}

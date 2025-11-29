@@ -1,13 +1,168 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>FalconApp</title>
-  <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-</head>
-<body>
-  <app-root></app-root>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <title>falcon-app</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    >
+    <base href="/" />
+
+    <style>
+      /* Prevent white flash on load */
+      html, body { height: 100%; margin: 0; background: #061224; }
+
+      /*
+        INDEX-LEVEL CONTRAST FIX
+        - Applied at the document head so it overrides component CSS issues.
+        - Focus: inputs, selects, placeholders, buttons (small & table), ghost buttons.
+        - Does NOT hide backdrop/overlay; mobile drawer will still work.
+      */
+    </style>
+
+    <style id="falcon-index-contrast">
+      /* -------------------------
+         Core text forcing (near-white)
+         ------------------------- */
+      app-root, app-root * {
+        color: #ffffff !important;
+        opacity: 1 !important;
+        mix-blend-mode: normal !important;
+        text-shadow: none !important;
+      }
+
+      /* -------------------------
+         Inputs / textarea / selects
+         ------------------------- */
+      app-root input,
+      app-root textarea,
+      app-root select,
+      app-root .input {
+        color: #ffffff !important;                     /* visible typing color */
+        background-color: #071026 !important;          /* dark input background */
+        border: 1px solid rgba(255,255,255,0.06) !important;
+        caret-color: #ffffff !important;
+      }
+
+      /* placeholder */
+      app-root input::placeholder,
+      app-root textarea::placeholder,
+      app-root .input::placeholder {
+        color: rgba(234,244,255,0.44) !important;
+      }
+
+      /* select options dropdown styling (non-exhaustive) */
+      app-root select, app-root select option {
+        color: #ffffff !important;
+        background-color: #071026 !important;
+      }
+
+      /* For browsers that style autofill */
+      app-root input:-webkit-autofill,
+      app-root input:-webkit-autofill:hover,
+      app-root input:-webkit-autofill:focus {
+        -webkit-text-fill-color: #ffffff !important;
+        box-shadow: 0 0 0px 1000px #071026 inset !important;
+        background-color: #071026 !important;
+      }
+
+      /* -------------------------
+         Buttons: primary, small, ghost
+         ------------------------- */
+
+      /* Primary / gradient CTA — use dark text for contrast on bright gradients */
+      app-root .btn {
+        color: #00121a !important;
+        font-weight: 800 !important;
+      }
+
+      /* Small buttons: ensure readable */
+      app-root .btn.small,
+      app-root .btn.small * {
+        color: #00121a !important;
+      }
+
+      /* Ghost / secondary buttons should be light text */
+      app-root .btn.ghost {
+        color: #ffffff !important;
+        background: transparent !important;
+        border-color: rgba(255,255,255,0.06) !important;
+      }
+
+      /* Table action buttons (Select / Open) */
+      app-root .table .btn,
+      app-root .table .btn * {
+        color: #00121a !important;
+      }
+
+      /* Icon buttons: use currentColor so icons match labels */
+      app-root .btn svg, app-root button svg, app-root a svg {
+        fill: currentColor !important;
+        stroke: currentColor !important;
+      }
+
+      /* -------------------------
+         Form labels / small helper text
+         ------------------------- */
+      app-root .form-label,
+      app-root .kv,
+      app-root .card-meta,
+      app-root .page-sub {
+        color: rgba(234,244,255,0.85) !important; /* soften slightly from pure white */
+      }
+
+      /* Error states (keep visible) */
+      app-root .error, app-root .error * {
+        color: #ffb4b4 !important;
+      }
+
+      /* -------------------------
+         Keep backdrop visible and functional
+         ------------------------- */
+      app-root .backdrop {
+        display: block !important;
+        background: rgba(0,0,0,0.45) !important;
+        pointer-events: auto !important;
+      }
+
+      /* -------------------------
+         Mobile: ensure .close-mobile is visible
+         ------------------------- */
+      app-root .close-mobile { display: none !important; }
+      @media (max-width: 980px) {
+        app-root .close-mobile {
+          display: inline-flex !important;
+          align-items: center !important;
+          justify-content: center !important;
+          background: rgba(0,0,0,0.45) !important;
+          border: 1px solid rgba(255,255,255,0.06) !important;
+          color: #ffffff !important;
+          padding: 6px 8px !important;
+          border-radius: 8px !important;
+          box-shadow: 0 8px 22px rgba(0,0,0,0.6) !important;
+          cursor: pointer !important;
+          font-size: 14px !important;
+        }
+      }
+
+      /* -------------------------
+         Safety resets for blend/mix/filter
+         ------------------------- */
+      app-root * {
+        filter: none !important;
+        mix-blend-mode: normal !important;
+      }
+    </style>
+    <!-- end index-level contrast -->
+  </head>
+
+  <body>
+    <app-root></app-root>
+  </body>
 </html>

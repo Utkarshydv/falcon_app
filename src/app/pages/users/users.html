@@ -1,0 +1,53 @@
+<!-- src/app/pages/users/users.html -->
+<div class="page page-users">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Users</div><br>
+        <div class="card-meta">Loaded from the configured API </div><br>
+      </div>
+
+      <div style="display:flex;gap:10px;align-items:center">
+        <input class="input" placeholder="Search by name or city" [(ngModel)]="search" />
+        <button class="btn small" (click)="loadUsers()">Load</button><br>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th style="width:48px">#</th>
+            <th (click)="toggleSort('name')" style="cursor:pointer">Name</th>
+            <th (click)="toggleSort('city')" style="cursor:pointer">City</th>
+            <th>Email</th>
+            <th class="col-action">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let u of filtered; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ u.name }}</td>
+            <td>{{ u.address?.city || '-' }}</td>
+            <td>{{ u.email }}</td>
+            <td class="col-action">
+              <div style="display:flex;gap:8px;align-items:center;">
+
+                <!-- Select button -->
+                <button class="btn small" (click)="selectUser(u)">Copy</button>
+
+                <!-- Open button (same style as Select now) -->
+                <button class="btn small" (click)="openUser(u)">Open</button>
+
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div *ngIf="!loading && filtered.length === 0" style="margin-top:12px;color:var(--muted)">No users found.</div>
+    <div *ngIf="loading" style="margin-top:12px;color:var(--muted)">Loading users...</div>
+    <div *ngIf="error" style="margin-top:12px;color:#ffb4b4">{{ error }}</div>
+  </div>
+</div>
